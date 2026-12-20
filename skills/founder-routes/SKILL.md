@@ -15,6 +15,12 @@ Use the public MCP service at https://founders.peycheff.com/agents/mcp with Stre
 4. An empty shortlist can mean missing information, a constraint or a gap in coverage. Explain the specific reason. If offered, link `directory_search.url` as a separate search by stage only. It cannot confirm location, terms or a route to pitch. Preserve a named request.
 5. To check a change, call the tool again with just that fact changed. Compare IDs. Show moving routes separately from new conditions. Treat the scenario as hypothetical until the founder confirms it.
 
+## Before suggesting a pitch
+
+- Pass a named fund in `query`. For Playfair, `prior_over_1m_gbp` concerns earlier funding only. Exactly £1m is within the limit. Omit unknowns, other currencies and the new target. For `prior_institutional`, count a previous fund investment in this company. A meeting does not count.
+- Follow the returned `action`. If it asks a question, ask it before offering a form. When `apply` is missing, use the official source for research only.
+- Worldwide coverage does not guarantee a remote pitch or rule out travel. Preserve `attendance_note` and distinguish a short visit from relocation.
+
 ## Other tasks
 
 - Use `search_networks` for a public organization name. Confirm a spelling suggestion before using it. Use `compare_networks` with two to five confirmed identifiers. Use `trace_portfolio` for a public company name. Mention the VC List attribution in the result. Shared mentions cannot establish who invested in a round.
