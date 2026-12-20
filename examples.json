@@ -1,0 +1,50 @@
+[
+  {
+    "name": "find_routes",
+    "arguments": {
+      "country": "GB",
+      "stage": "pre-seed",
+      "sector": "ai",
+      "lead_signal": "meeting_only"
+    }
+  },
+  {
+    "name": "find_routes",
+    "arguments": {
+      "country": "GB",
+      "stage": "pre-seed",
+      "sector": "ai",
+      "lead_signal": "committed"
+    }
+  },
+  {
+    "name": "search_networks",
+    "arguments": {
+      "query": "Seadcamp"
+    }
+  },
+  {
+    "name": "compare_networks",
+    "arguments": {
+      "slugs": [
+        "seedcamp",
+        "everywhere-vc"
+      ]
+    }
+  },
+  {
+    "name": "trace_portfolio",
+    "arguments": {
+      "company": "Stripe"
+    }
+  },
+  {
+    "name": "prepare_introduction",
+    "arguments": {
+      "side": "offer",
+      "topic": "customer",
+      "stage": "seed",
+      "minutes": 5
+    }
+  }
+]
