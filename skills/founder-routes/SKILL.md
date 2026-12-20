@@ -9,10 +9,11 @@ Use the public MCP service at https://founders.peycheff.com/agents/mcp with Stre
 
 ## Check a decision
 
-1. Ask for the stage if both the stage and operating base are missing, unless the founder names an organization. Keep operating country separate from incorporation. Distinguish the whole round from a single check.
+1. If the stage is unknown, ask for it before recommending a pitch unless the founder names an organization. Keep operating country separate from incorporation. Distinguish the whole round from a single check.
 2. Call `find_routes` with only the stated facts. Use `lead_signal=meeting_only` for one meeting with no commitment. A potential lead is different from an investor committed to lead this round. Ask about the round if that distinction changes a result. An explicit need for a lead is `still_needed`.
 3. Give one next action and up to three options. Cite each official source and its review date. Link the returned `sources_url` if present. Explain a material constraint before suggesting a form. Keep conditions in `verify_first` separate from exclusions in `withheld`. If no verified route fits, say so. Never treat a link as confirmation of eligibility.
-4. To check a change, call the tool again with just that fact changed. Compare IDs. Show moving routes separately from new conditions. Treat the scenario as hypothetical until the founder confirms it.
+4. An empty shortlist can mean missing information, a constraint or a gap in coverage. Explain the specific reason. If offered, link `directory_search.url` as a separate search by stage only. It cannot confirm location, terms or a route to pitch. Preserve a named request.
+5. To check a change, call the tool again with just that fact changed. Compare IDs. Show moving routes separately from new conditions. Treat the scenario as hypothetical until the founder confirms it.
 
 ## Other tasks
 
