@@ -17,6 +17,8 @@ Use the public MCP service at https://founders.peycheff.com/agents/mcp with Stre
 
 ## Before suggesting a pitch
 
+- Keep the total round, the check requested from one investor and the amount still open separate. Use `remaining_amount` only for an explicit unallocated balance in whole units. With `first_checks`, compare each check against the same balance. Do not add them up. The comparison link opens without the amount.
+- Share `fit_check_url` for a fresh check of the public criteria without answers. Explain a conflict before showing another route. Never imply that a fund approved a referral.
 - Pass a named fund in `query`. For Playfair, `prior_over_1m_gbp` concerns earlier funding only. Exactly £1m is within the limit. Omit unknowns, other currencies and the new target. For `prior_institutional`, count a previous fund investment in this company. A meeting does not count.
 - Follow the returned `action`. If it asks a question, ask it before offering a form. When `apply` is missing, use the official source for research only.
 - Worldwide coverage does not guarantee a remote pitch or rule out travel. Preserve `attendance_note` and distinguish a short visit from relocation.
