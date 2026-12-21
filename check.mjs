@@ -48,7 +48,8 @@ assert.deepEqual(tools.map(t=>t.name).sort(),allowed);
 assert(tools.every(t=>t.annotations.readOnlyHint&&t.securitySchemes.length===1&&t.securitySchemes[0].type==='noauth'));
 const examples=JSON.parse(await readFile(new URL('./examples.json',import.meta.url),'utf8'));
 const search=tools.find(t=>t.name==='find_routes').inputSchema.properties;
-for(const key of ['round_amount','remaining_amount','check_amount'])assert(Object.hasOwn(search,key),key);
+for(const key of ['round_amount','remaining_amount','check_amount','cash_need'])assert(Object.hasOwn(search,key),key);
+assert(tools.find(t=>t.name==='compare_networks').inputSchema.properties.cash_need);
 await rpc('tools/call',{name:'compare_networks',arguments:{}},true);
 console.log('Incomplete comparison rejected inside the tool response.');
 const results=[];
@@ -56,7 +57,7 @@ for(const example of examples){
  assert(allowed.includes(example.name));
  results.push((await rpc('tools/call',example)).structuredContent);
 }
-const [prior,changed,spelling,compared,portfolio,draft,early,seed,joined]=results;
+const [prior,changed,spelling,compared,portfolio,draft,early,seed,joined,packages]=results;
 assert.equal(prior.lead_check?.status,'unknown');
 for(const result of [prior,changed]){
  for(const item of [...result.items,...result.verify_first]){
@@ -111,6 +112,27 @@ if(['hustle-fund','everywhere-ventures'].every(current)){
  assert(!pair);
  console.log('The pair needs two current reviews.');
 }
+const expected=['hax-newark','yc-spring-2027','antler-uk-london'];
+const {cash_need:need,currency}=examples[9].arguments;
+assert.deepEqual(packages.reviewed_routes.map(r=>r.id),expected.filter(current));
+for(const r of packages.reviewed_routes){
+ const terms=r.initial_cash,x=r.cash_check;
+ assert(terms&&x&&Date.parse(r.expires_at)>Date.now());
+ assert.equal(new URL(terms.source).protocol,'https:');
+ assert.equal(terms.gross,terms.cash+terms.fee+terms.services);
+ assert.equal(x.need,need);
+ assert.equal(x.currency,currency);
+ if(terms.currency===currency){
+  assert.equal(x.status,terms.basis);
+  assert.equal(x.short_by,Math.max(need-terms.cash,0));
+  assert.equal(x.above_need,Math.max(terms.cash-need,0));
+ }else{
+  assert.equal(x.status,'no_conversion');
+  assert(!('short_by' in x)&&!('above_need' in x));
+ }
+ console.log(r.name,terms.cash,terms.currency,x.status);
+}
+assert.equal(packages.cash_check_url,expected.every(current)?site+'/#check='+expected.join(','):undefined);
 console.log('Five public tools verified. The lead scenario changed',changed.lead_effect?.changes.length||0,'routes.');
 console.log('Evidence',prior.sources_url||'No current shortlist');
 console.log('Draft',draft.review_url);

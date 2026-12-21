@@ -85,5 +85,13 @@
       "currency": "USD",
       "lead_signal": "committed"
     }
+  },
+  {
+    "name": "compare_networks",
+    "arguments": {
+      "slugs": ["hax", "yc", "antler"],
+      "cash_need": 200000,
+      "currency": "USD"
+    }
   }
 ]

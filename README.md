@@ -6,7 +6,11 @@
 
 [Try the stage change](https://founders.peycheff.com/#check=grand-ventures). Enter the amount still open. Compare the [fund’s published range](https://grandvcp.com/llms.txt) with that balance. A link to the check opens with blank answers.
 
-The last three [tool calls](examples.json) cover both stages and a separate case with a committed lead. Keep `round_amount`, `remaining_amount` and a requested `check_amount` separate. When the [two-check comparison](https://founders.peycheff.com/#checks) is available, compare each investment separately. Never add them together or infer that either fund made an offer.
+The [tool calls](examples.json) cover both stages and a separate case with a committed lead. Keep `round_amount`, `remaining_amount` and a requested `check_amount` separate. When the [two-check comparison](https://founders.peycheff.com/#checks) is available, compare each investment separately. Never add them together or infer that either fund made an offer.
+
+> We need $200k for operations. How much of each program’s package is cash?
+
+[Compare HAX, YC and Antler UK](https://founders.peycheff.com/#check=hax-newark,yc-spring-2027,antler-uk-london). The last example passes an explicit `cash_need` and currency. Use `initial_cash` and the dated source for each program. Check fees, services, caps and payment timing. Leave later rounds out. A different currency must return `no_conversion`. Share `cash_check_url` to open a blank comparison.
 
 ## What if a lead commits?
 
