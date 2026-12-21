@@ -1,10 +1,16 @@
 # Founder Routes for agents
 
-[Try the example](https://founders.peycheff.com/#example=uk-ai) · [Watch the decision](https://founders.peycheff.com/walkthrough) · [Read the skill](skills/founder-routes/SKILL.md)
+[Compare checks](https://founders.peycheff.com/#checks) · [Watch a decision](https://founders.peycheff.com/walkthrough) · [Read the skill](skills/founder-routes/SKILL.md)
 
-> A UK pre-seed AI team met a potential lead. Where should they pitch? Which options change if that investor commits?
+> Our US pre-seed developer tools company is raising $900k. We have $175k left. Would a first check from Grand Ventures fit? What changes at seed?
 
-The [examples](examples.json) check the same company twice. The first call leaves the lead role unresolved. The second runs a hypothetical commitment. Compare the route IDs, read the conditions and give the founder a dated link to each issuer. Check the [method](https://founders.peycheff.com/method) before treating a link as a working form.
+[Try the stage change](https://founders.peycheff.com/#check=grand-ventures). Enter the amount still open. Compare the [fund’s published range](https://grandvcp.com/llms.txt) with that balance. A link to the check opens with blank answers.
+
+The last three [tool calls](examples.json) cover both stages and a separate case with a committed lead. Keep `round_amount`, `remaining_amount` and a requested `check_amount` separate. When the [two-check comparison](https://founders.peycheff.com/#checks) is available, compare each investment separately. Never add them together or infer that either fund made an offer.
+
+## What if a lead commits?
+
+[A UK team met a potential lead](https://founders.peycheff.com/#example=uk-ai). The first two calls change only the status of that lead. Compare route IDs and return a dated link to each issuer. Keep a proposed change separate from the founder’s facts. Check the [method](https://founders.peycheff.com/method) before treating a link as a working form.
 
 ## Connect
 
@@ -29,7 +35,7 @@ node --test changes.test.mjs
 node check.mjs
 ```
 
-The check starts with the website, follows the [API catalog](https://founders.peycheff.com/.well-known/api-catalog), verifies the [server card](https://founders.peycheff.com/agents/mcp/server-card) and published skill bytes, then exercises all five tools. Use a current checkout when the skill changes.
+The check follows the [API catalog](https://founders.peycheff.com/.well-known/api-catalog), verifies the [server card](https://founders.peycheff.com/agents/mcp/server-card) and skill bytes, then exercises all five tools. One extra request intentionally omits the fund IDs. The server must flag that comparison as an error even if HTTP succeeds. Use a current checkout when the skill changes.
 
 ## Check for changes
 

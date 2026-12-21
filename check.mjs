@@ -23,7 +23,7 @@ assert(reviews.every(r=>Date.parse(r.expires_at)>Date.now()),'An expired route i
 console.log('Verified discovery, skill bytes and',reviews.length,'current reviews');
 
 let id=0;
-async function rpc(method,params={}){
+async function rpc(method,params={},expectedError=false){
  const version=card.remotes[0].supportedProtocolVersions[0];
  assert.match(version,/^\d{4}-\d\d-\d\d$/);
  const response=await read(endpoint,{method:'POST',headers:{
@@ -33,7 +33,9 @@ async function rpc(method,params={}){
   'io.modelcontextprotocol/protocolVersion':version,'io.modelcontextprotocol/clientCapabilities':{}}}})});
  const msg=await response.json();
  assert.equal(msg.id,id);
- assert(msg.result&&!msg.result.isError,method+' failed');
+ assert(msg.result&&!msg.error,method+' failed');
+ if(expectedError)assert.equal(msg.result.isError,true,'An invalid comparison must fail');
+ else assert(!msg.result.isError,method+' returned a tool error');
  return msg.result;
 }
 const discovery=await rpc('server/discover');
@@ -45,12 +47,16 @@ const allowed=['compare_networks','find_routes','prepare_introduction','search_n
 assert.deepEqual(tools.map(t=>t.name).sort(),allowed);
 assert(tools.every(t=>t.annotations.readOnlyHint&&t.securitySchemes.length===1&&t.securitySchemes[0].type==='noauth'));
 const examples=JSON.parse(await readFile(new URL('./examples.json',import.meta.url),'utf8'));
+const search=tools.find(t=>t.name==='find_routes').inputSchema.properties;
+for(const key of ['round_amount','remaining_amount','check_amount'])assert(Object.hasOwn(search,key),key);
+await rpc('tools/call',{name:'compare_networks',arguments:{}},true);
+console.log('Incomplete comparison rejected inside the tool response.');
 const results=[];
 for(const example of examples){
  assert(allowed.includes(example.name));
  results.push((await rpc('tools/call',example)).structuredContent);
 }
-const [prior,changed,spelling,compared,portfolio,draft]=results;
+const [prior,changed,spelling,compared,portfolio,draft,early,seed,joined]=results;
 assert.equal(prior.lead_check?.status,'unknown');
 for(const result of [prior,changed]){
  for(const item of [...result.items,...result.verify_first]){
@@ -66,6 +72,45 @@ assert.equal(compared.compare_url,site+'/investors#compare=seedcamp,everywhere-v
 assert.deepEqual(portfolio.round_evidence,[]);
 assert.equal(draft.status,'draft');
 assert.equal(draft.review_url,site+'/introductions#side=offer&topic=customer&stage=seed&minutes=5');
+
+const current=id=>reviews.some(r=>r.id===id&&Date.parse(r.expires_at)>Date.now());
+const target='grand-ventures';
+const pre=examples[6].arguments;
+assert.deepEqual(examples[7].arguments,{...pre,stage:'seed'});
+for(const [stage,out] of [['pre-seed',early],['seed',seed]]){
+ const row=[...out.items,...out.verify_first].find(x=>x.id===target);
+ if(!current(target)){
+  assert(!row?.allocation&&!out.fit_check_url);
+  console.log(stage,'has no current review. Do not calculate from old terms.');
+  continue;
+ }
+ assert.equal(out.fit_check_url,site+'/#check='+target);
+ assert.equal(row.check_stage,stage);
+ assert.equal(row.allocation.currency,pre.currency);
+ assert.equal(row.allocation.available,pre.remaining_amount);
+ assert.equal(row.allocation.low,row.check.low);
+ assert.equal(row.allocation.high,row.check.high);
+ if(row.check.low>pre.remaining_amount){
+  assert.equal(row.allocation.over_by,row.check.low-pre.remaining_amount);
+  assert(!row.apply);
+ }else assert.equal(row.allocation.up_to,Math.min(pre.remaining_amount,row.check.high));
+ console.log(stage,row.allocation_note);
+}
+const pair=joined.first_checks;
+if(['hustle-fund','everywhere-ventures'].every(current)){
+ assert.equal(pair.remaining,examples[8].arguments.remaining_amount);
+ assert.equal(pair.round,examples[8].arguments.round_amount);
+ assert.equal(pair.compare_url,site+'/#checks');
+ assert.deepEqual(pair.items.map(x=>x.id),['hustle-fund','everywhere-ventures']);
+ for(const item of pair.items){
+  assert(!item.apply&&item.calculation&&Date.parse(item.expires_at)>Date.now());
+  if(item.amount>pair.remaining)assert.equal(item.decision,'verify');
+  console.log(item.name,item.calculation);
+ }
+}else{
+ assert(!pair);
+ console.log('The pair needs two current reviews.');
+}
 console.log('Five public tools verified. The lead scenario changed',changed.lead_effect?.changes.length||0,'routes.');
 console.log('Evidence',prior.sources_url||'No current shortlist');
 console.log('Draft',draft.review_url);

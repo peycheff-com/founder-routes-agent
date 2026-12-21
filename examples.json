@@ -46,5 +46,44 @@
       "stage": "seed",
       "minutes": 5
     }
+  },
+  {
+    "name": "find_routes",
+    "arguments": {
+      "query": "Grand Ventures",
+      "country": "US",
+      "stage": "pre-seed",
+      "sector": "devtools",
+      "business_model": "b2b",
+      "round_amount": 900000,
+      "remaining_amount": 175000,
+      "currency": "USD"
+    }
+  },
+  {
+    "name": "find_routes",
+    "arguments": {
+      "query": "Grand Ventures",
+      "country": "US",
+      "stage": "seed",
+      "sector": "devtools",
+      "business_model": "b2b",
+      "round_amount": 900000,
+      "remaining_amount": 175000,
+      "currency": "USD"
+    }
+  },
+  {
+    "name": "find_routes",
+    "arguments": {
+      "country": "US",
+      "stage": "pre-seed",
+      "sector": "devtools",
+      "business_model": "b2b",
+      "round_amount": 900000,
+      "remaining_amount": 175000,
+      "currency": "USD",
+      "lead_signal": "committed"
+    }
   }
 ]
